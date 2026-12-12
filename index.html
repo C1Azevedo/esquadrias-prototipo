@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orçamento de Esquadrias – Protótipo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Esquadrias sob medida</h1>
+    <p>Protótipo de demonstração · valores de exemplo, sujeitos a validação da fábrica</p>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="t-form">
+      <h2 id="t-form">1. Dados da esquadria</h2>
+      <form id="form" novalidate>
+        <label>Tipo de esquadria
+          <select id="tipo" required></select>
+        </label>
+
+        <div class="linha">
+          <label>Largura (mm)
+            <input id="largura" type="number" inputmode="numeric" step="1" required>
+          </label>
+          <label>Altura (mm)
+            <input id="altura" type="number" inputmode="numeric" step="1" required>
+          </label>
+        </div>
+        <p id="dica-limites" class="dica"></p>
+
+        <div class="linha">
+          <label>Acabamento do perfil
+            <select id="acabamento"></select>
+          </label>
+          <label>Tipo de vidro
+            <select id="vidro"></select>
+          </label>
+        </div>
+
+        <label>Quantidade
+          <input id="quantidade" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required>
+        </label>
+
+        <div id="erros" class="erros" role="alert" hidden></div>
+
+        <button type="submit" class="primario">Gerar desenho e lista de materiais</button>
+      </form>
+    </section>
+
+    <div id="resultado" hidden>
+      <section class="cartao">
+        <h2>2. Desenho técnico</h2>
+        <div id="desenho" class="desenho"></div>
+        <p class="dica">Medidas em milímetros. Desenho esquemático em escala proporcional.</p>
+      </section>
+
+      <section class="cartao">
+        <h2>3. Lista de materiais</h2>
+        <div id="materiais"></div>
+      </section>
+
+      <section class="cartao">
+        <h2>4. Resumo do pedido para a fábrica</h2>
+        <pre id="resumo" class="resumo"></pre>
+        <div class="acoes">
+          <button type="button" id="copiar">Copiar texto</button>
+          <button type="button" id="imprimir">Imprimir</button>
+        </div>
+        <p id="aviso-copia" class="dica" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="regras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
