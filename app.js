@@ -86,7 +86,7 @@ function desenharSVG(tipoId, L, A, acabamentoId, vidroId) {
   const cw = y0 + h + 28;     // linha de cota da largura
   const ch = x0 + w + 28;     // linha de cota da altura
   const cotas = `
-    <g stroke="${traco}" stroke-width="1" fill="${traco}" font-size="13" font-family="sans-serif">
+    <g stroke="${traco}" stroke-width="1" fill="${traco}" font-size="${Math.max(13, Math.round((w + margem * 2) / 32))}" font-family="sans-serif">
       <line x1="${x0}" y1="${y0 + h + 4}" x2="${x0}" y2="${cw + 6}"/>
       <line x1="${x0 + w}" y1="${y0 + h + 4}" x2="${x0 + w}" y2="${cw + 6}"/>
       <line x1="${x0}" y1="${cw}" x2="${x0 + w}" y2="${cw}" marker-start="url(#ponta-ini)" marker-end="url(#ponta)"/>
@@ -170,8 +170,7 @@ function montarResumo(d, m) {
     `  Total: ${fmt(totalM)} m (inclui ${REGRAS.geral.perdaCortePercent}% de perda)`,
     '',
     'VIDRO',
-    ...m.vidros.pecas.map((p, i) => `- Peça ${i + 1}: ${fmtInt(p.largura)} × ${fmtInt(p.altura)} mm (${m.vidros.pecasPorUnidade} por esquadria)`)
-      .slice(0, m.vidros.pecas.length),
+    ...m.vidros.pecas.map((p, i) => `- Peça ${i + 1} (por esquadria): ${fmtInt(p.largura)} × ${fmtInt(p.altura)} mm`),
     `  Total: ${m.vidros.totalPecas} peças, ${fmt(m.vidros.areaTotal)} m² (${fmt(m.vidros.areaComPerda)} m² com perda)`,
     '',
     'FERRAGENS E ACESSÓRIOS',
